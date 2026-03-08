@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Heart Animation</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:black;
+    color:white;
+    font-family:Arial;
+}
+
+/* Heart Shape */
+.heart{
+    width:100px;
+    height:100px;
+    background:red;
+    position:relative;
+    transform:rotate(-45deg);
+    animation:beat 1s infinite;
+    margin-bottom:30px;
+}
+
+.heart:before,
+.heart:after{
+    content:"";
+    width:100px;
+    height:100px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart:before{
+    top:-50px;
+    left:0;
+}
+
+.heart:after{
+    left:50px;
+    top:0;
+}
+
+@keyframes beat{
+    0%{transform:rotate(-45deg) scale(1);}
+    50%{transform:rotate(-45deg) scale(1.2);}
+    100%{transform:rotate(-45deg) scale(1);}
+}
+
+input{
+    padding:10px;
+    font-size:18px;
+    border-radius:10px;
+    border:none;
+}
+
+button{
+    padding:10px 20px;
+    font-size:18px;
+    margin-left:10px;
+    border:none;
+    border-radius:10px;
+    background:pink;
+    cursor:pointer;
+}
+
+#result{
+    margin-top:20px;
+    font-size:30px;
+    color:pink;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="heart"></div>
+
+<h2>hinata</h2>
+
+<input type="text" id="Hinata" placeholder="hinata">
+<button onclick="showName()">Show</button>
+
+<div id="result"></div>
+
+<script>
+function showName(){
+    var name = document.getElementById("hinata").value;
+    document.getElementById("result").innerHTML = "❤️ " + hinata+ " ❤️";
+}
+</script>
+
+</body>
+</html>
